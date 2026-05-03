@@ -6,7 +6,7 @@ A fully local, privacy-first Retrieval-Augmented Generation (RAG) system. This a
 
 ---
 
-## 1. Prerequisites (The "Ollama" Thing)
+## 1. Prerequisites (The "Ollama")
 
 Because this project guarantees strict data privacy, it does not send your data to external companies like OpenAI. Instead, it runs a large language model (LLM) completely locally on your own computer. To do this, we use a tool called **Ollama**.
 
