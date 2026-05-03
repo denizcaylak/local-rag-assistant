@@ -1,0 +1,6 @@
+chromadb
+wikipedia
+ollama
+sentence-transformers
+pydantic
+streamlit

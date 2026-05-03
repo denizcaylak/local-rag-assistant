@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.env/
+.venv/
+
+# Environment variables
+.env
+
+# Vector Database (generated locally)
+# We ignore this because it is large and the user will generate it by following the README
+chroma_db/
+data/chroma_db/
+
+# Ignore raw data files if you don't want to commit the downloaded Wikipedia texts
+# Uncomment these if you want users to fetch it themselves
+# data/people/
+# data/places/
+
+# Streamlit
+.streamlit/
+
+# OS specific
+.DS_Store
+Thumbs.db
