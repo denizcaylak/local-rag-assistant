@@ -8,14 +8,14 @@ A fully local, privacy-first Retrieval-Augmented Generation (RAG) system. This a
 
 ## 1. Prerequisites (The "Ollama")
 
-Because this project guarantees strict data privacy, it does not send your data to external companies like OpenAI. Instead, it runs a large language model (LLM) completely locally on your own computer. To do this, we use a tool called **Ollama**.
+Because this project guarantees strict data privacy, it does not send your data to external companies like OpenAI. Instead, it runs a large language model (LLM) completely locally on your own computer. To do this, a tool called **Ollama** is used.
 
 Ollama is a lightweight application that allows you to easily download, manage, and run powerful AI models locally on your machine.
 
 ### Installing and Running Ollama
 1. Go to [https://ollama.com/download](https://ollama.com/download) and download the installer for your operating system (Windows/Mac/Linux).
 2. Install the application.
-3. Open a **new terminal** and download the language model we use in this project (`llama3.2:3b`) by running:
+3. Open a **new terminal** and download the language model that used in this project (`llama3.2:3b`) by running:
    ```bash
    ollama run llama3.2:3b
    ```
@@ -94,10 +94,10 @@ Here are a few questions you can ask the system in the chat UI to test its retri
 
 ## 6. Vector Database Design Choice
 
-For the embedding and storage phase, we implemented **Option B: One vector store with metadata**.
+For the embedding and storage phase, I implemented **Option B: One vector store with metadata**.
 
 ### Why Option B?
 
 1. **Query Flexibility**: When a user asks a comparative question like *"Which is taller, the Eiffel Tower or Big Ben?"*, the system needs to retrieve chunks from multiple entities. Having all embeddings in a single collection allows the vector search to seamlessly compare similarities across all documents simultaneously without having to merge and rerank results from two separate databases.
-2. **Metadata Filtering**: We attached a `category` metadata tag (`person` or `place`) to every single chunk during ingestion (see `src/chunk_embed.py`). If a user asks a strictly person-related question (*"Who is Albert Einstein?"*), our custom router dynamically applies a filter (`{"category": "person"}`) to narrow down the search space exclusively to people. This provides the exact same isolation benefits as Option A, but with zero architectural overhead.
+2. **Metadata Filtering**: I attached a `category` metadata tag (`person` or `place`) to every single chunk during ingestion (see `src/chunk_embed.py`). If a user asks a strictly person-related question (*"Who is Albert Einstein?"*), our custom router dynamically applies a filter (`{"category": "person"}`) to narrow down the search space exclusively to people. This provides the exact same isolation benefits as Option A, but with zero architectural overhead.
 3. **Scalability**: A single unified vector store is much easier to maintain. If we ever want to add a third category (like "Events" or "Scientific Discoveries"), we only need to add a new metadata tag rather than provisioning an entirely new vector database collection.
